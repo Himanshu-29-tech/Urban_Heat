@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=DotGothic16&display=swap");
+
+/* ======================================================
+   ROOT VARIABLES
+====================================================== */
+
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-dot: "DotGothic16", sans-serif;
+
+  --color-bg: #0b0f19;
+  --color-surface: #1c1f26;
+  --color-hi: #262a34;
+
+  --color-blue: #3b82f6;
+  --color-purple: #a855f7;
+  --color-emerald: #10b981;
+  --color-orange: #f97316;
+  --color-pink: #ec4899;
+
+  --thermal-ramp: linear-gradient(
+    90deg,
+    var(--color-blue) 0%,
+    var(--color-emerald) 35%,
+    var(--color-orange) 70%,
+    var(--color-pink) 100%
+  );
+}
+
+/* ======================================================
+   TAILWIND THEME
+====================================================== */
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-dot: "DotGothic16", sans-serif;
+}
+
+/* ======================================================
+   BASE
+====================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  color: white;
+}
+
+/* ======================================================
+   BACKGROUND
+====================================================== */
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ======================================================
+   FONTS
+====================================================== */
+
+.font-dot {
+  font-family: var(--font-dot);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ======================================================
+   REVEAL ANIMATIONS
+====================================================== */
+
+.reveal,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity .8s ease,
+    transform .8s ease,
+    filter .8s ease;
+}
+
+.reveal {
+  transform: translateY(20px);
+}
+
+.reveal-left {
+  transform: translateX(-30px);
+}
+
+.reveal-right {
+  transform: translateX(30px);
+}
+
+.in-view {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(0);
+}
+
+/* ======================================================
+   GRADIENT BORDER
+====================================================== */
+
+.grad-border {
+  position: relative;
+  border-radius: 16px;
+}
+
+.grad-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.2),
+    rgba(255,255,255,.05),
+    transparent
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* ======================================================
+   KANBAN
+====================================================== */
+
+.kanban-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.1) transparent;
+}
+
+.kanban-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.kanban-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.1);
+  border-radius: 999px;
+}
+
+/* ======================================================
+   CARD
+====================================================== */
+
+.card-hover {
+  border: 1px solid rgba(255,255,255,.05);
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.2);
+}
+
+/* ======================================================
+   NAVBAR
+====================================================== */
+
+.nav-glass {
+  background: rgba(11,15,25,.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+/* ======================================================
+   TIMELINE
+====================================================== */
+
+.timeline-line {
+  position: absolute;
+  top: 24px;
+  left: 3rem;
+  right: 3rem;
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,.3),
+    transparent
+  );
+}
+
+/* ======================================================
+   BUTTON
+====================================================== */
+
+.btn-white-glow {
+  box-shadow: 0 0 20px rgba(255,255,255,.2);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.btn-white-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(255,255,255,.35);
+}
+
+/* ======================================================
+   SECTION LABEL
+====================================================== */
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(156,163,175,.8);
+}
+
+/* ======================================================
+   GLOW
+====================================================== */
+
+.bento-glow {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+
+  width: 200px;
+  height: 200px;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(59,130,246,.3),
+    transparent 70%
+  );
+
+  filter: blur(40px);
+}
+
+.Wave-shape{
+  
+
+
+}
+/* ======================================================
+   DELAY UTILITIES
+====================================================== */
+
+[data-delay="100"] { transition-delay:100ms!important; }
+[data-delay="200"] { transition-delay:200ms!important; }
+[data-delay="300"] { transition-delay:300ms!important; }
+[data-delay="400"] { transition-delay:400ms!important; }
+[data-delay="500"] { transition-delay:500ms!important; }
+[data-delay="600"] { transition-delay:600ms!important; }
